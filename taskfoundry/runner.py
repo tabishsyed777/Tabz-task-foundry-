@@ -8,7 +8,13 @@ import sys
 
 def main():
     resource.setrlimit(resource.RLIMIT_CPU,(3,3))
-    resource.setrlimit(resource.RLIMIT_AS,(256*1024*1024,256*1024*1024))
+    if sys.platform != 'darwin':
+        resource.setrlimit(resource.RLIMIT_AS,(256*1024*1024,256*1024*1024))
+    else:
+        try:
+            resource.setrlimit(resource.RLIMIT_AS,(256*1024*1024,256*1024*1024))
+        except (ValueError, OSError):
+            pass
     resource.setrlimit(resource.RLIMIT_FSIZE,(1024*1024,1024*1024))
     resource.setrlimit(resource.RLIMIT_NOFILE,(64,64))
     args=sys.argv[1:]
